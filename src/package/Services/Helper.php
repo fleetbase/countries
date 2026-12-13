@@ -54,7 +54,7 @@ class Helper
             return coollect();
         }
 
-        $decoded = json5_decode($this->loadFile($file), true);
+        $decoded = json_decode($this->loadFile($file), true);
 
         if (\is_null($decoded)) {
             throw new Exception("Error decoding json file: $file");

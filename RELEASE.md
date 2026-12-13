@@ -1,17 +1,11 @@
-> v0.9.0 ~ "Installs alongside Carbon 3 and Laravel 12"
+> v0.9.1 ~ "No more json5"
 
 ---
 ## Highlights
 
-- **`pragmarx/coollection` removed.** Its chain to `ia-collection` pinned `nesbot/carbon` to 1 or 2, which blocked every Laravel 12 release.
-- **`Coollection` now lives in this package** as `PragmaRX\Countries\Package\Support\Coollection`, on top of `Illuminate\Support\Collection`, and `coollect()` is defined here.
-- **Requires `illuminate/*` `^10` to `^13` and PHP 8.1 or later.** It also works on Laravel 10.
-- **Tests run in CI**, across Laravel 10 and 12.
-
-## Breaking
-
-Code that type-hints `PragmaRX\Coollection\Package\Coollection` must move to the new class. `PragmaRX\Countries\Package\Support\Collection` keeps its name.
+- **`colinodell/json5` removed.** Advisory PKSA-s9y9-sdrj-61sj (GHSA-3xg7-cw94-2qmp, quadratic-time parsing, low) covers every json5 release up to 3.0.0, which includes all the `^1.0|^2.0` versions this package allowed. Composer 2.11 refuses to install affected versions, so nothing that required `fleetbase/countries` 0.9.0 could install.
+- **Data files are read with PHP's own `json_decode`.** All 2,100 bundled data files are plain JSON, and there are no `.json5` files, so the output is unchanged. The updater already writes its files with `json_encode`.
 
 ## Not tested
 
-The data updater (`testUpdateCountries`) now needs `COUNTRIES_RUN_UPDATER=1` and wasn't run.
+The data updater (`testUpdateCountries`) needs `COUNTRIES_RUN_UPDATER=1` and wasn't run. The third-party sources it reads must be plain JSON, which they are today.
